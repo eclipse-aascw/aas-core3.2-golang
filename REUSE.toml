@@ -11,10 +11,10 @@ precedence = "aggregate"
 SPDX-FileCopyrightText = "2026 aas-core3.2-golang AUTHORS"
 SPDX-License-Identifier = "MIT"
 
-# SDK source, module metadata, and the repository URL snippet read verbatim.
+# Module metadata and the repository URL snippet read verbatim. The Go files
+# carry their own header, added by _dev_scripts/regenerate.py.
 [[annotations]]
 path = [
-    "**/*.go",
     "go.mod",
     "testdata/go.mod",
     "_dev_scripts/codegen/snippets/repo_url.txt",
@@ -44,13 +44,10 @@ SPDX-FileCopyrightText = "2026 aas-core3.2-golang AUTHORS"
 SPDX-License-Identifier = "MIT"
 
 # Definitions and constraints from the AAS specification appear in the
-# generated code alongside the MIT-licensed implementation.
-# The last matching table is used, so both attributions are listed here.
+# generated code alongside the MIT-licensed implementation from the file
+# header. The specifications published by IDTA are licensed under CC BY 4.0.
 [[annotations]]
 path = ["constants/constants.go", "types/types.go", "verification/verification.go"]
 precedence = "aggregate"
-SPDX-FileCopyrightText = [
-    "2026 aas-core3.2-golang AUTHORS",
-    "Industrial Digital Twin Association e. V.",
-]
-SPDX-License-Identifier = "MIT AND CC-BY-4.0"
+SPDX-FileCopyrightText = "Industrial Digital Twin Association e. V."
+SPDX-License-Identifier = "CC-BY-4.0"
