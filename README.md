@@ -6,6 +6,12 @@ SPDX-License-Identifier: MIT
 
 # aas-core3.2-golang
 
+[![CI](https://github.com/eclipse-aascw/aas-core3.2-golang/actions/workflows/ci.yml/badge.svg)](https://github.com/eclipse-aascw/aas-core3.2-golang/actions/workflows/ci.yml)
+[![CI for development scripts](https://github.com/eclipse-aascw/aas-core3.2-golang/actions/workflows/ci-for-dev-scripts.yml/badge.svg)](https://github.com/eclipse-aascw/aas-core3.2-golang/actions/workflows/ci-for-dev-scripts.yml)
+[![Reuse](https://github.com/eclipse-aascw/aas-core3.2-golang/actions/workflows/reuse.yml/badge.svg)](https://github.com/eclipse-aascw/aas-core3.2-golang/actions/workflows/reuse.yml)
+[![Coverage Status](https://coveralls.io/repos/github/eclipse-aascw/aas-core3.2-golang/badge.svg?branch=main)](https://coveralls.io/github/eclipse-aascw/aas-core3.2-golang?branch=main)
+[![Go Reference](https://pkg.go.dev/badge/github.com/eclipse-aascw/aas-core3.2-golang.svg)](https://pkg.go.dev/github.com/eclipse-aascw/aas-core3.2-golang)
+
 A Go SDK for creating, validating, and serializing Asset Administration Shell (AAS) V3.2 models and API payloads. The SDK is generated from the [AAS V3.2 metamodel][aas-core-meta].
 
 This SDK is part of [Eclipse AAS Core Works][eclipse-aas-core-works].
@@ -22,7 +28,7 @@ This SDK is part of [Eclipse AAS Core Works][eclipse-aas-core-works].
 
 ### Install the SDK
 
-Use Go 1.26 or later. Once the SDK is published, fetch the model types from your application's Go module.
+Use Go 1.26 or later. Fetch the model types from your application's Go module.
 
 ```sh
 go get github.com/eclipse-aascw/aas-core3.2-golang/types
@@ -192,7 +198,7 @@ result.SetResult([]types.JsonObject{
 })
 ```
 
-For an IDTA ValueOnly HTTP response, convert the result with `jsonization.ToJsonable`, encode it with `encoding/json`, and send it as `application/json`. [IDTA Part 2][idta-api-value-only]
+For an IDTA ValueOnly HTTP response, convert the result with `jsonization.ToJsonable`, encode it with `encoding/json`, and send it as `application/json`, as defined in [IDTA Part 2][idta-api-value-only].
 
 For integrations that explicitly agree to use the AAS Core Works XML-RPC convention, `xmlization.Marshal` can also serialize the result as XML. [`xmlrpc`][pkg-xmlrpc] represents object entries as `<member>` elements and uses value elements such as `<string>`, `<double>`, `<array>`, and `<struct>`. JSON null uses `<nil/>`.
 
