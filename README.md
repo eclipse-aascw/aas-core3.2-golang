@@ -9,7 +9,6 @@ SPDX-License-Identifier: MIT
 [![CI](https://github.com/eclipse-aascw/aas-core3.2-golang/actions/workflows/ci.yml/badge.svg)](https://github.com/eclipse-aascw/aas-core3.2-golang/actions/workflows/ci.yml)
 [![CI for development scripts](https://github.com/eclipse-aascw/aas-core3.2-golang/actions/workflows/ci-for-dev-scripts.yml/badge.svg)](https://github.com/eclipse-aascw/aas-core3.2-golang/actions/workflows/ci-for-dev-scripts.yml)
 [![Reuse](https://github.com/eclipse-aascw/aas-core3.2-golang/actions/workflows/reuse.yml/badge.svg)](https://github.com/eclipse-aascw/aas-core3.2-golang/actions/workflows/reuse.yml)
-[![Coverage Status](https://coveralls.io/repos/github/eclipse-aascw/aas-core3.2-golang/badge.svg?branch=main)](https://coveralls.io/github/eclipse-aascw/aas-core3.2-golang?branch=main)
 [![Go Reference](https://pkg.go.dev/badge/github.com/eclipse-aascw/aas-core3.2-golang.svg)](https://pkg.go.dev/github.com/eclipse-aascw/aas-core3.2-golang)
 
 A Go SDK for creating, validating, and serializing Asset Administration Shell (AAS) V3.2 models and API payloads. The SDK is generated from the [AAS V3.2 metamodel][aas-core-meta].

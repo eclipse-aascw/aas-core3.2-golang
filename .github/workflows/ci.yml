@@ -70,16 +70,6 @@ jobs:
           path: ${{ runner.temp }}/go-coverage.out
           if-no-files-found: error
 
-      - name: Install goveralls
-        if: matrix.publish_coverage
-        run: go install github.com/mattn/goveralls@v0.0.12
-
-      - name: Send coverage to Coveralls
-        if: matrix.publish_coverage
-        env:
-          COVERALLS_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: goveralls -coverprofile="$RUNNER_TEMP/go-coverage.out" -service=github
-
   govulncheck:
     name: Vulnerability check
     runs-on: ubuntu-latest
