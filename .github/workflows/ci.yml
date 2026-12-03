@@ -1,0 +1,102 @@
+# SPDX-FileCopyrightText: 2026 aas-core3.2-golang AUTHORS
+#
+# SPDX-License-Identifier: MIT
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ['**']
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Go tests
+            go_version: ''
+            go_version_file: go.mod
+            publish_coverage: true
+          - name: Go tests (stable)
+            go_version: stable
+            go_version_file: ''
+            publish_coverage: false
+    env:
+      GOTOOLCHAIN: local
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: ${{ matrix.go_version }}
+          go-version-file: ${{ matrix.go_version_file }}
+          cache: false
+
+      - name: Check Go formatting
+        shell: bash
+        run: |
+          # Use Go package directories to leave _dev_scripts/ outside the check.
+          package_dirs=$(go list -f '{{.Dir}}' ./...)
+          mapfile -t dirs <<< "$package_dirs"
+          unformatted=$(gofmt -l "${dirs[@]}")
+          if [[ -n "$unformatted" ]]; then
+            printf '%s\n' "$unformatted"
+            exit 1
+          fi
+
+      - name: Vet Go packages
+        run: go vet ./...
+
+      - name: Run unit tests with coverage
+        env:
+          GITHUB_COM_ECLIPSE_AASCW_AAS_CORE3_2_GOLANG_TEST_DATA_DIR: ${{ github.workspace }}/testdata
+          GITHUB_COM_ECLIPSE_AASCW_AAS_CORE3_2_GOLANG_TEST_RECORD_MODE: '0'
+        run: go test -covermode atomic -coverpkg=./... -coverprofile="$RUNNER_TEMP/go-coverage.out" ./...
+
+      - name: Upload Go coverage
+        if: matrix.publish_coverage
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: go-coverage
+          path: ${{ runner.temp }}/go-coverage.out
+          if-no-files-found: error
+
+      - name: Install goveralls
+        if: matrix.publish_coverage
+        run: go install github.com/mattn/goveralls@v0.0.12
+
+      - name: Send coverage to Coveralls
+        if: matrix.publish_coverage
+        env:
+          COVERALLS_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: goveralls -coverprofile="$RUNNER_TEMP/go-coverage.out" -service=github
+
+  govulncheck:
+    name: Vulnerability check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # govulncheck needs a recent Go to build, and it checks the standard
+      # library of the Go it runs with, so use the latest stable release
+      # that consumers of the SDK build with.
+      - name: Set up Go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: stable
+          cache: false
+
+      - name: Install govulncheck
+        run: go install golang.org/x/vuln/cmd/govulncheck@v1.10.0
+
+      - name: Run govulncheck
+        run: govulncheck ./...

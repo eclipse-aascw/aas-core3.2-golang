@@ -10,3 +10,47 @@ path = ["AUTHORS"]
 precedence = "aggregate"
 SPDX-FileCopyrightText = "2026 aas-core3.2-golang AUTHORS"
 SPDX-License-Identifier = "MIT"
+
+# SDK source, module metadata, and the repository URL snippet read verbatim.
+[[annotations]]
+path = [
+    "**/*.go",
+    "go.mod",
+    "testdata/go.mod",
+    "_dev_scripts/codegen/snippets/repo_url.txt",
+]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 aas-core3.2-golang AUTHORS"
+SPDX-License-Identifier = "MIT"
+
+# Shared fixtures from aas-core-testdatagen.
+[[annotations]]
+path = ["testdata/Json/**", "testdata/Xml/**"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2025 aas-core-testdatagen AUTHORS"
+SPDX-License-Identifier = "MIT"
+
+# Expected outputs recorded by the Go SDK tests.
+[[annotations]]
+path = [
+    "testdata/Descend/**",
+    "testdata/DescendOnce/**",
+    "testdata/DeserializationError/**",
+    "testdata/VerificationError/**",
+    "testdata/XxxOrDefault/**",
+]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 aas-core3.2-golang AUTHORS"
+SPDX-License-Identifier = "MIT"
+
+# Definitions and constraints from the AAS specification appear in the
+# generated code alongside the MIT-licensed implementation.
+# The last matching table is used, so both attributions are listed here.
+[[annotations]]
+path = ["constants/constants.go", "types/types.go", "verification/verification.go"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = [
+    "2026 aas-core3.2-golang AUTHORS",
+    "Industrial Digital Twin Association e. V.",
+]
+SPDX-License-Identifier = "MIT AND CC-BY-4.0"

@@ -1,0 +1,11 @@
+MatchClause
+EqualComparison
+StringLiteral
+StringLiteral
+RegexComparison
+AttributeOperand
+ClaimAttribute
+StringLiteral
+GreaterThanComparison
+StringLiteral
+StringLiteral
