@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 aas-core3.2-golang AUTHORS
+//
+// SPDX-License-Identifier: MIT
+
 // Package ourtesting provides the functions and data structures shared across
 // different tests.
 package ourtesting

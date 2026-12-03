@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 aas-core3.2-golang AUTHORS
+//
+// SPDX-License-Identifier: MIT
+
 // Test the operations on strings.
 //
 // The operations follow the Python implementation, since Python is

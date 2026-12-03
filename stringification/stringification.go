@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 aas-core3.2-golang AUTHORS
+//
+// SPDX-License-Identifier: MIT
+
 // Package stringification converts enumerations from and to string representations.
 package stringification
 

@@ -8,7 +8,6 @@ import argparse
 import hashlib
 import io
 import os
-import shutil
 import subprocess
 import sys
 import tempfile
@@ -31,6 +30,17 @@ FIXTURE_URL = (
 FIXTURE_SHA256 = "f6f6df9a8328f197c4be3e93bf36bcfb6d4ca599c823dcc1010607870ad6506d"
 GOIMPORTS = "golang.org/x/tools/cmd/goimports@v0.51.0"
 TEST_ENV_PREFIX = "GITHUB_COM_ECLIPSE_AASCW_AAS_CORE3_2_GOLANG_TEST_"
+
+# aas-core-codegen leaves licensing to the SDKs (aas-core-codegen#908), so we
+# prepend the header to every generated Go file ourselves.
+# REUSE-IgnoreStart
+LICENSE_HEADER = """\
+// SPDX-FileCopyrightText: 2026 aas-core3.2-golang AUTHORS
+//
+// SPDX-License-Identifier: MIT
+
+"""
+# REUSE-IgnoreEnd
 
 
 def download(url: str) -> bytes:
@@ -78,7 +88,11 @@ def regenerate_code(output_dir: Path) -> None:
         for source in go_files:
             destination = output_dir / source.relative_to(generated)
             destination.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(source, destination)
+            destination.write_text(
+                LICENSE_HEADER + source.read_text(encoding="utf-8"),
+                encoding="utf-8",
+                newline="\n",
+            )
 
     print(f"Regenerated {len(go_files)} Go files in {output_dir}")
 

@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 aas-core3.2-golang AUTHORS
+//
+// SPDX-License-Identifier: MIT
+
 // Package xmlrpc de/serializes JSON-able values to and from XML.
 //
 // JSON prescribes no XML representation of its own, so a JSON-able value is

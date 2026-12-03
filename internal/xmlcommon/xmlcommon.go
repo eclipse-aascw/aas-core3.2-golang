@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 aas-core3.2-golang AUTHORS
+//
+// SPDX-License-Identifier: MIT
+
 // Package xmlcommon provides the XML primitives shared by the de/serialization.
 //
 // The xmlization reads and writes the elements of our own classes, and
